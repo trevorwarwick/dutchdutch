@@ -71,19 +71,19 @@ class DutchDutchApi:
             self._version = data['data']['version']
             self._mastertarget = data['data']['target']
             # this item contains a variable length list of things, one of which
-            # is an IPv4 address.
+            # is hopefully an IPv4 address. We try to pick a non-local address, or
+            # fall back to using the mDNS hostname. Note that the ipv4 element
+            # returned by the D&D API can also includes ipv6 addresses...
             self._masteraddresses = data['data']['address']
             masterip = None
-            respcnt = len(data['data']['address']['ipv4'])
-            for i in range(respcnt):
-                myip = data['data']['address']['ipv4'][i]
-                if bool(re.match(self._ipre, myip)) :
-                    masterip = data['data']['address']['ipv4'][i]
-            if masterip is None :
-                return
-            # sometimes see a 169 address during boot, ignore and wait for a real one
-            if masterip[0:7] == "169.254" :
-                return
+            for myip in self._masteraddresses['ipv4']:
+                if self._ipre.fullmatch(myip) and not myip.startswith("169.254."):
+                    masterip = myip
+                    break
+            if masterip is None:
+                masterip = self._masteraddresses.get('hostname')
+                LOGGER.debug("Using master hostname %s", masterip)
+
             masterport = str(data['data']['address']['port_ascend'])
             self._ascendurl = "http://" + masterip
             self._masterurl = "ws://" + masterip + ":" + masterport
