@@ -3,7 +3,7 @@ import logging
 
 LOGGER = logging.getLogger(__package__)
 
-VALID_STREAMERS = [ "Spotify Connect", "Roon Ready" ]
+VALID_STREAMERS = [ "Spotify Connect", "Roon Ready", "UPnP" ]
 
 INPUT_TO_SOURCE = {
     "analogHighGain" : "XLR",
@@ -11,6 +11,7 @@ INPUT_TO_SOURCE = {
     "aes" : "XLR",
     "Spotify Connect": "Spotify Connect",
     "Roon Ready": "Roon Ready",
+    "UPnP": "UPnP",
 }
 
 # The HA volume sliders are easy to set full scale by mistake, so for safety:
