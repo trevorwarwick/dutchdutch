@@ -236,10 +236,6 @@ class DutchDutchApi:
 
         self._streaming = self._roomdata['streaming']
         self._sources = self._roomdata['inputModes']
-        # support for uPnP isn't fully advertised like other streaming modes, so we assume it's there
-        # if the firmware is new enough
-        if Version(self._version) > Version("2.7"):
-            self._sources.append("UPnP")
         self._selected_input = self._roomdata['selectedInput']
         self._selected_xlr = self._roomdata['selectedXLR']
 

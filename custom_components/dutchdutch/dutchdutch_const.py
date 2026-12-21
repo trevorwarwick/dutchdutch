@@ -3,7 +3,7 @@ import logging
 
 LOGGER = logging.getLogger(__package__)
 
-VALID_STREAMERS = [ "Spotify Connect", "Roon Ready", "UPnP" ]
+VALID_STREAMERS = [ "Spotify Connect", "Roon Ready" ]
 
 INPUT_TO_SOURCE = {
     "analogHighGain" : "XLR",
